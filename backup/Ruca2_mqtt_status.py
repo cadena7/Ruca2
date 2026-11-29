@@ -2,7 +2,7 @@
 
 '''
 RUCA 2.0 - STATUS ENDPOINT MQTT
-Version 0.1-dev          29/Julio/2024
+Version 0.2-dev          4/Junio/2026
 Edgar Omar Cadena Zepeda
 IA-UNAM-ENS
 cadena@astro.unam.mx
@@ -35,6 +35,7 @@ mosquitto_pub -h 192.168.0.243 -t oan/control/1.5m/ruca2/cambianombres -m (nombr
 
 Funciones Añadidas:
 
+Ver. 0.2 - Se agregaron las variables B_START, B_STOP, B_UP y B_DOWN al estado publicado por MQTT
 Ver. 0.1 - Publica estado cada 2 segundos para refrescar la variable RUEDA_SWITCH
 '''
 
@@ -108,7 +109,11 @@ def publicaestado():
         'RUEDA_PARO_EMERGENCIA': estadojson1['RUEDA_PARO_EMERGENCIA'],
         'RUEDA_SPEED': estadojson1['RUEDA_SPEED'],
         'RUEDA_SWITCH': estadojson1['RUEDA_SWITCH'],
-        'RUEDA_ESTADO': estadojson1['RUEDA_ESTADO']
+        'RUEDA_ESTADO': estadojson1['RUEDA_ESTADO'],
+        'B_START': estadojson1['B_START'],
+        'B_STOP': estadojson1['B_STOP'],
+        'B_UP': estadojson1['B_UP'],
+        'B_DOWN': estadojson1['B_DOWN']
         }
     msg_json = json.dumps(msg, separators=(',', ':'), sort_keys=True) #data serialized
     #print(msg_json)
